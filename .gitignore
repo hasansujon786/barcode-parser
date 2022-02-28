@@ -108,3 +108,5 @@ coverage
 
 # Config file
 res/config/config.json
+config.bat
+node_modules
