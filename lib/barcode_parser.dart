@@ -187,9 +187,12 @@ class BarcodeParser {
     latitude = double.parse(rawValue.substring(latStart, latEnd));
 
     final int longStart = latEnd + 1;
-    int longEnd = rawValue.indexOf(',', longStart);
+    int longEnd = rawValue.indexOf('?', longStart);
     if (longEnd == -1) {
-      longEnd = rawValue.length;
+      longEnd = rawValue.indexOf(',', longStart);
+      if (longEnd == -1) {
+        longEnd = rawValue.length;
+      }
     }
     longitude = double.parse(rawValue.substring(longStart, longEnd));
 
